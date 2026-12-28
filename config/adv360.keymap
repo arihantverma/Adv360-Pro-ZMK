@@ -1,3 +1,7 @@
+// Top pointer speed in pixels per second, matching the Model 100 (ZMK's default is 600).
+// Must stay above the pointing.h include.
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 3200
+
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
@@ -7,11 +11,17 @@
 #include <dt-bindings/zmk/pointing.h>
 
 // Fast diagonal pointer movement, in place of the Model 100's mouse warp keys
-#define FAST 1800
+#define FAST 6000
 #define FAST_UP_LEFT MOVE(-FAST, -FAST)
 #define FAST_UP_RIGHT MOVE(FAST, -FAST)
 #define FAST_DOWN_LEFT MOVE(-FAST, FAST)
 #define FAST_DOWN_RIGHT MOVE(FAST, FAST)
+
+// Time a move key takes to reach top speed, as on the Model 100.
+// Lower is quicker off the mark; higher is easier for small movements.
+&mmv {
+    time-to-max-speed-ms = <1000>;
+};
 
 / {
     behaviors {
